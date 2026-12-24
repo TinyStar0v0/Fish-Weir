@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "I": {
+      "item": "minecraft:iron_ingot"
+    },
+    "P": {
+      "item": "minecraft:prismarine_shard"
+    },
+    "C": {
+      "item": "minecraft:lapis_lazuli"
+    }
+  },
+  "pattern": [
+    "IPI",
+    "PCP",
+    "IPI"
+  ],
+  "result": {
+    "count": 1,
+    "id": "fishweir:luck_upgrade_1"
+  }
+}

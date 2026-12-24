@@ -1,0 +1,36 @@
+{
+  "advancements": [
+    {
+      "parent": "minecraft:recipes/root",
+      "criteria": {
+        "has_prismarine_crystals": {
+          "conditions": {
+            "items": [
+              {
+                "items": "minecraft:prismarine_crystals"
+              }
+            ]
+          },
+          "trigger": "minecraft:inventory_changed"
+        },
+        "has_the_recipe": {
+          "conditions": {
+            "recipe": "fishweir:luck_upgrade_2"
+          },
+          "trigger": "minecraft:recipe_unlocked"
+        }
+      },
+      "requirements": [
+        [
+          "has_the_recipe",
+          "has_prismarine_crystals"
+        ]
+      ],
+      "rewards": {
+        "recipes": [
+          "fishweir:luck_upgrade_2"
+        ]
+      }
+    }
+  ]
+}

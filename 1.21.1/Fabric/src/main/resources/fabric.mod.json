@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "id": "${mod_id}",
+  "version": "${version}",
+  "name": "${mod_name}",
+  "description": "${description}",
+  "authors": [
+    "${mod_author}"
+  ],
+  "contact": {
+    "issues": "https://github.com/Uraneptus/Fishermens-Trap/issues",
+    "sources": "https://github.com/Uraneptus/Fishermens-Trap"
+  },
+  "license": "${license}",
+  "icon": "${mod_id}.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "com.tinystar.fishweir.FishWeirFabric"
+    ],
+    "client": [
+      "com.tinystar.fishweir.FishWeirFabricClient"
+    ],
+    "jei_mod_plugin": [
+      "com.tinystar.fishweir.common.integration.jei.JEIPlugin"
+    ],
+    "jade": [
+      "com.tinystar.fishweir.common.integration.jade.FishtrapJadePlugin"
+    ]
+  },
+  "mixins": [
+    "${mod_id}.mixins.json",
+    "${mod_id}.fabric.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=${fabric_loader_version}",
+    "fabric-api": "*",
+    "minecraft": "${minecraft_version}",
+    "java": ">=${java_version}"
+  },
+  "suggests": {
+    "farmersdelight": "*",
+    "jade": "*"
+  }
+}

@@ -1,0 +1,27 @@
+modLoader="javafml"
+loaderVersion="[40,)"
+license="MIT License"
+
+[[mods]]
+modId="fishweir"
+version="3.1.0-port.1"
+displayName="Fish Weir: Bait & Wait"
+authors="Uraneptus"
+credits="Assets and Idea by toomanykitkats; 1.18.2 Forge port based on Uraneptus/Fishermens-Trap; ported by tinystar"
+description='''
+A fish weir that passively collects fish using vanilla items as bait. Based on Fishermen's Trap by Uraneptus.'''
+displayTest="MATCH_VERSION"
+
+[[dependencies.fishweir]]
+    modId="forge"
+    mandatory=true
+    versionRange="[40,)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.fishweir]]
+    modId="minecraft"
+    mandatory=true
+    versionRange="[1.18.2,1.19)"
+    ordering="NONE"
+    side="BOTH"

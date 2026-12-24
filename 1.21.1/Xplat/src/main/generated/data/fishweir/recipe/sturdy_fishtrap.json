@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "decorations",
+  "key": {
+    "#": {
+      "item": "fishweir:fishtrap"
+    },
+    "B": {
+      "item": "minecraft:iron_bars"
+    },
+    "X": {
+      "item": "minecraft:iron_ingot"
+    }
+  },
+  "pattern": [
+    "XBX",
+    "B#B",
+    "XBX"
+  ],
+  "result": {
+    "count": 1,
+    "id": "fishweir:sturdy_fishtrap"
+  }
+}

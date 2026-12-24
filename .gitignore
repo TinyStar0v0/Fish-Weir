@@ -1,0 +1,37 @@
+# Gradle
+.gradle/
+build/
+!gradle/wrapper/gradle-wrapper.jar
+out/
+bin/
+*.hprof
+
+# 开发运行目录（世界、日志、eula、崩溃报告）
+run/
+crash-reports/
+logs/
+
+# 数据生成缓存（NeoForge datagen 的增量缓存，可重新生成）
+**/src/main/generated/.cache/
+
+# IDE
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+.settings/
+.classpath
+.project
+*.launch
+
+# 系统
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# 临时
+*.tmp
+*.bak
+*.orig
+*.rej

@@ -1,0 +1,71 @@
+plugins {
+    id 'eclipse'
+    id 'idea'
+    id 'maven-publish'
+    id 'net.minecraftforge.gradle' version '[6.0,6.2)'
+}
+
+version = '3.1.0-port.1'
+group = 'com.tinystar.fishweir'
+
+base {
+    archivesName = 'fishweir-forge-1.18.2'
+}
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(17)
+
+minecraft {
+    mappings channel: 'official', version: '1.18.2'
+
+    runs {
+        configureEach {
+            workingDirectory project.file('run')
+            property 'forge.logging.markers', 'REGISTRIES'
+            property 'forge.logging.console.level', 'debug'
+            property 'forge.enabledGameTestNamespaces', 'fishweir'
+            mods {
+                fishweir {
+                    source sourceSets.main
+                }
+            }
+        }
+
+        client {}
+
+        server {
+            args '--nogui'
+        }
+    }
+}
+
+repositories {
+    maven {
+        name = "BlameJared"
+        url = 'https://maven.blamejared.com/'
+    }
+}
+
+dependencies {
+    minecraft "net.minecraftforge:forge:1.18.2-40.3.12"
+
+    // Optional JEI integration (compile-only API)
+    compileOnly fg.deobf("mezz.jei:jei-1.18.2:9.7.2.1001:api")
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+
+jar {
+    manifest {
+        attributes([
+                "Specification-Title"     : "Fish Weir: Bait & Wait",
+                "Specification-Vendor"    : "tinystar",
+                "Specification-Version"   : "1",
+                "Implementation-Title"    : project.name,
+                "Implementation-Version"  : project.jar.archiveVersion,
+                "Implementation-Vendor"   : "tinystar"
+        ])
+    }
+    finalizedBy 'reobfJar'
+}

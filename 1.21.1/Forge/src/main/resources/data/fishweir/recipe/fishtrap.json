@@ -1,0 +1,28 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "forge:condition": {
+    "type": "forge:not",
+    "value": {
+      "type": "forge:mod_loaded",
+      "modid": "farmersdelight"
+    }
+  },
+  "category": "misc",
+  "key": {
+    "#": {
+      "item": "minecraft:string"
+    },
+    "X": {
+      "item": "minecraft:stick"
+    }
+  },
+  "pattern": [
+    "X#X",
+    "###",
+    "X#X"
+  ],
+  "result": {
+    "count": 1,
+    "id": "fishweir:fishtrap"
+  }
+}

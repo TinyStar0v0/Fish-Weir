@@ -1,0 +1,21 @@
+{
+  "block.fishweir.fishtrap": "鱼梁",
+  "block.fishweir.sturdy_fishtrap": "坚固鱼梁",
+  "fishweir.container.sturdy_fishtrap": "坚固鱼梁",
+  "fishweir.container.fishtrap": "鱼梁",
+  "fishweir.jade.progress": "进度：%s%%（%s s / %s s）",
+  "fishweir.jade.progress.plain": "进度：%s%%",
+  "fishweir.jade.active": "生效：%s",
+  "fishweir.jade.active.yes": "是",
+  "fishweir.jade.active.no": "否",
+  "fishweir.jei.fishtrap_fishing": "鱼梁捕鱼",
+  "item.fishweir.speed_upgrade.desc": "大约减少%s%%的等待时间",
+  "item.fishweir.luck_upgrade.desc": "鱼饵槽为空时，大约有%s%%的概率获得宝藏",
+  "item.fishweir.speed_upgrade_1": "速度升级 I",
+  "item.fishweir.speed_upgrade_2": "速度升级 II",
+  "item.fishweir.speed_upgrade_3": "速度升级 III",
+  "item.fishweir.luck_upgrade_1": "海之眷顾升级 I",
+  "item.fishweir.luck_upgrade_2": "海之眷顾升级 II",
+  "item.fishweir.luck_upgrade_3": "海之眷顾升级 III",
+  "itemGroup.fishweir.main": "鱼梁"
+}

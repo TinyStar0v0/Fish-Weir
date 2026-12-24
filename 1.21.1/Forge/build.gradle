@@ -1,0 +1,78 @@
+plugins {
+    id 'java'
+    id 'idea'
+    id 'eclipse'
+    id 'net.minecraftforge.gradle' version '[7.0.3,8)'
+}
+
+version = '3.1.0-port.1'
+group = 'com.tinystar.fishweir'
+
+base {
+    archivesName = 'fishweir-forge-1.21.1'
+}
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+
+sourceSets {
+    main {
+        java {
+            srcDirs 'src/main/java', '../Xplat/src/main/java'
+            // Xplat's Common wrapper is Neo-only; Forge ships static recipe resources and no datagen.
+            exclude 'com/tinystar/fishweir/common/integration/FarmersDelight.java'
+            // Jade has no 1.21.1 Forge build; the Jade plugin is only compiled for Fabric/NeoForge.
+            exclude 'com/tinystar/fishweir/common/integration/jade/**'
+        }
+    }
+}
+
+minecraft {
+    mappings channel: 'official', version: '1.21.1'
+
+    runs {
+        configureEach {
+            workingDir = layout.projectDirectory.dir('run')
+            systemProperty 'forge.enabledGameTestNamespaces', 'fishweir'
+        }
+        register('client')
+        register('server') {
+            args '--nogui'
+        }
+    }
+}
+
+repositories {
+    minecraft.mavenizer(it)
+    maven fg.forgeMaven
+    maven fg.minecraftLibsMaven
+    mavenCentral()
+    maven {
+        name = "BlameJared"
+        url = 'https://maven.blamejared.com/'
+    }
+}
+
+dependencies {
+    implementation minecraft.dependency('net.minecraftforge:forge:1.21.1-52.1.22')
+
+    // Optional JEI integration (compile-only API)
+    compileOnly 'mezz.jei:jei-1.21.1-common-api:19.21.1.248'
+    compileOnly 'mezz.jei:jei-1.21.1-forge-api:19.21.1.248'
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+
+jar {
+    manifest {
+        attributes([
+                'Specification-Title'     : 'Fish Weir: Bait & Wait',
+                'Specification-Vendor'    : 'tinystar',
+                'Specification-Version'   : '1',
+                'Implementation-Title'    : project.name,
+                'Implementation-Version'  : project.jar.archiveVersion,
+                'Implementation-Vendor'   : 'tinystar'
+        ])
+    }
+}

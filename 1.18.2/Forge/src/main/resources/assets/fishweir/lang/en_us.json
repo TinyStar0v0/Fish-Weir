@@ -1,0 +1,9 @@
+{
+  "block.fishweir.fishtrap": "Fish Weir",
+  "fishweir.configuration.chance": "Chance",
+  "fishweir.configuration.enable_full_stack_catch": "Fish Weir catches full stack",
+  "fishweir.configuration.max_ticks": "Min ticks",
+  "fishweir.configuration.min_ticks": "Max ticks",
+  "fishweir.container.fishtrap": "Fish Weir",
+  "fishweir.jei.fishtrap_fishing": "Fish Weir Fishing"
+}

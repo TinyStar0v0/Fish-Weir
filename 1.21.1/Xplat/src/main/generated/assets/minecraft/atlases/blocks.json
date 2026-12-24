@@ -1,0 +1,8 @@
+{
+  "sources": [
+    {
+      "type": "minecraft:single",
+      "resource": "fishweir:item/empty_slot_bait"
+    }
+  ]
+}

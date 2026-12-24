@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    "fishweir:speed_upgrade_1",
+    "fishweir:speed_upgrade_2",
+    "fishweir:speed_upgrade_3",
+    "fishweir:luck_upgrade_1",
+    "fishweir:luck_upgrade_2",
+    "fishweir:luck_upgrade_3"
+  ]
+}

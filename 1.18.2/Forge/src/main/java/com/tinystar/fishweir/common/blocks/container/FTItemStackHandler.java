@@ -1,0 +1,88 @@
+package com.tinystar.fishweir.common.blocks.container;
+
+import com.tinystar.fishweir.FTConfig;
+import com.tinystar.fishweir.core.other.tags.FTItemTags;
+import net.minecraft.core.NonNullList;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraftforge.items.ItemHandlerHelper;
+import net.minecraftforge.items.ItemStackHandler;
+import net.minecraftforge.registries.ForgeRegistries;
+import org.jetbrains.annotations.NotNull;
+
+import java.util.List;
+import java.util.Objects;
+import java.util.Random;
+
+public class FTItemStackHandler extends ItemStackHandler {
+
+    public FTItemStackHandler() {
+        super(10);
+    }
+
+    public void handleItemsInsertion(List<ItemStack> list, ItemStack baitItem, Random random) {
+        for (ItemStack itemStack : list) {
+            if (!itemStack.isEmpty()) {
+                if (FTConfig.FULL_STACK_CATCH.get()) {
+                    if (ItemHandlerHelper.insertItemStacked(this, itemStack, false).isEmpty()) {
+                        baitItem.shrink(1);
+                    }
+                    handleNonStackFilling(itemStack, baitItem, random);
+                } else {
+                    handleNonStackFilling(itemStack, baitItem, random);
+                }
+            }
+        }
+    }
+
+    public void handleNonStackFilling(ItemStack itemStack, ItemStack baitItem, Random random) {
+        for (int i = 0; i < getSlots(); i++) {
+            ItemStack stackInSlot = getStackInSlot(i);
+            if (!FTConfig.FULL_STACK_CATCH.get()) {
+                if (stackInSlot.isEmpty()) {
+
+                    itemStack = insertItem(i, itemStack, false);
+                    baitItem.shrink(1);
+                    if (itemStack.isEmpty()) {
+                        break;
+                    }
+                }
+            }
+            if (random.nextFloat() < FTConfig.FISH_BUCKET_CHANCE.get()) {
+                if (stackInSlot.is(Items.WATER_BUCKET)) {
+                    ResourceLocation regName =  ForgeRegistries.ITEMS.getKey(itemStack.getItem());
+                    ResourceLocation bucketFishLocation = new ResourceLocation(Objects.requireNonNull(regName).getNamespace(), regName.getPath() + "_bucket");
+                    if (ForgeRegistries.ITEMS.containsKey(bucketFishLocation)) {
+                        stackInSlot.shrink(1);
+                        itemStack = insertItem(i, Objects.requireNonNull(ForgeRegistries.ITEMS.getValue(bucketFishLocation)).getDefaultInstance(), false);
+                        baitItem.shrink(1);
+                        if (itemStack.isEmpty()) {
+                            break;
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    @Override
+    public int getSlotLimit(int slot) {
+        if (slot != 0 && !FTConfig.FULL_STACK_CATCH.get()) {
+            return 1;
+        }
+        return getStackInSlot(slot).getMaxStackSize();
+    }
+
+    @Override
+    public boolean isItemValid(int slot, @NotNull ItemStack stack) {
+        if (slot == 0) {
+            return stack.is(FTItemTags.FISH_BAITS);
+        }
+        return true;
+    }
+
+    public NonNullList<ItemStack> getItems() {
+        return this.stacks;
+    }
+}

@@ -1,0 +1,9 @@
+{
+  "block.fishweir.fishtrap": "Balık Tuzağı",
+  "fishweir.configuration.chance": "Şans",
+  "fishweir.configuration.enable_full_stack_catch": "Balık tuzağı tam istif yakalar",
+  "fishweir.configuration.max_ticks": "En düşük tik",
+  "fishweir.configuration.min_ticks": "En yüksek tik",
+  "fishweir.container.fishtrap": "Balık Tuzağı",
+  "fishweir.jei.fishtrap_fishing": "Balık Tuzağı Balıkçılığı"
+}
