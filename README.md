@@ -170,7 +170,7 @@ cd 1.18.2/Forge
 
 ### 许可
 
-代码以 **MIT** 发布，见 [LICENSE](LICENSE)。
+代码以 **GPL-3.0**（或更新版本）发布，见 [LICENSE](LICENSE)。
 
 上游 [Fishermen's Trap](https://github.com/Uraneptus/Fishermens-Trap) 由 **Uraneptus** 以 MIT 发布，美术与创意来自 **toomanykitkats**；版权声明与改动说明见 [NOTICE.md](NOTICE.md)。
 

@@ -11,7 +11,7 @@
 | 许可 | MIT License |
 | 来源 | https://github.com/Uraneptus/Fishermens-Trap （`1.21.1-multi-loader` 分支，3.1.0） |
 
-上游 MIT 许可的版权声明保留在 [LICENSE](LICENSE)。
+上游以 MIT 许可发布（Copyright (c) 2023 Uraneptus）；MIT 与 GPL-3.0 兼容，本仓库整体以 GPL-3.0（或更新版本）传递，见 [LICENSE](LICENSE)。
 
 ## 本仓库的改动
 
@@ -26,7 +26,7 @@
 7. **群系标签补全**：`can_fishtrap_fish` 增加 `#minecraft:is_ocean` / `#minecraft:is_river`，修正 Forge 端没有 `c:` 约定标签导致的河流/海洋不产出。
 8. **配套文档**：`PORT_NOTES.md`（改动记录）、`docs/PORTING_GUIDE.md`（工程要点与升降级指引）。
 
-新增代码与文档同样以 MIT 发布。
+新增代码与文档以 GPL-3.0（或更新版本）发布。
 
 ## 第三方
 

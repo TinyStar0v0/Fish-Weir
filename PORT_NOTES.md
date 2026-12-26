@@ -142,4 +142,4 @@ python docs/make_source_zip.py out.zip    # 指定输出
 
 ## 许可
 
-沿用上游 MIT 许可（见根目录与各模块内 `LICENSE`），保留原作者署名：Uraneptus（代码）、toomanykitkats（创意与美术）。
+上游 Fishermen's Trap 以 MIT 许可发布；本仓库整体以 GPL-3.0（或更新版本）传递（见根目录与各模块内 `LICENSE`），保留原作者署名：Uraneptus（代码）、toomanykitkats（创意与美术）。
